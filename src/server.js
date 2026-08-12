@@ -32,4 +32,13 @@ app.post("livro", (req, res) =>{
     };
     livros.push(livro);
     res.status(201)("Criando co m sucesso")
-})
+});
+
+app.get("/livro/:id", (req, res) => {
+    const iDdaURL = Number(req.params.id);
+    const id = Number (iDdaURL);
+    const livro = livros.find((livro) =>{
+        return livro.id === id;  //
+     });
+     res.json(livro)
+});
